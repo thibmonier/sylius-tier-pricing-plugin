@@ -35,7 +35,7 @@ final class TmonierSyliusTierPricingExtension extends AbstractResourceExtension 
         // Grids are processed before this extension is loaded: the model class parameter has to
         // exist at prepend time.
         $configs = array_map(
-            static fn (array $config): array => isset($config['resources']) ? ['resources' => $config['resources']] : [],
+            static fn (mixed $config): array => array_filter(array_intersect_key((array) $config, ['resources' => true]), static fn (mixed $value): bool => null !== $value),
             $container->getExtensionConfig($this->getAlias()),
         );
         /** @var array{resources: array<string, array{classes: array{model: string}}>} $config */
