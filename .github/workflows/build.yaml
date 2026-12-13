@@ -55,6 +55,11 @@ jobs:
                       sylius: "~2.3.0"
                       database: "mysql:8.4"
                       node: "22.x"
+                    - php: "8.6"
+                      symfony: "^8.0"
+                      sylius: "~2.3.0"
+                      database: "mysql:8.4"
+                      node: "22.x"
                     - php: "8.4"
                       symfony: "^7.4"
                       sylius: "~2.2.0"
@@ -106,6 +111,10 @@ jobs:
             -
                 name: Check coding standard
                 run: vendor/bin/ecs check
+
+            -
+                name: Check Rector
+                run: vendor/bin/rector process --dry-run --no-progress-bar
 
             -
                 name: Run unit tests
